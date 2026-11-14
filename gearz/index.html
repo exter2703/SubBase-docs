@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GEARZ: aplikacja Allegro REST API</title>
-<meta name="description" content="GEARZ: wewnętrzna aplikacja do obsługi własnego konta sprzedawcy Allegro przez REST API.">
+<title>SubBase: obsługa ofert GEARZ</title>
+<meta name="description" content="Aplikacja Allegro „SubBase” w instalacji firmy GEARZ: obsługa własnego konta sprzedawcy przez REST API.">
 <meta name="theme-color" content="#0b1020">
 <meta name="robots" content="noindex, follow">
 <link rel="stylesheet" href="../style.css">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Przejdź do treści</a>
-<header class="top"><a class="logo" href="#start"><span class="brand-name">GEARZ</span><span class="doc">/ Aplikacja Allegro REST API</span></a><a class="toplink" href="#kontakt">Kontakt ↗</a></header>
+<header class="top"><a class="logo" href="#start"><img alt="Logo SubBase" class="brand-icon" height="42" src="../assets/subbase-logo.webp" width="42"><span class="brand-name">SubBase</span><span class="doc">/ Obsługa ofert GEARZ</span></a><a class="toplink" href="#kontakt">Kontakt ↗</a></header>
 <div class="layout">
 <nav class="sidebar" aria-label="Nawigacja po stronie">
 <div class="smalltitle">APLIKACJA</div>
@@ -27,15 +28,15 @@
 <main id="main-content">
 
 <section class="hero" id="start">
-<div class="eyebrow">OPIS APLIKACJI</div>
-<h1>GEARZ</h1>
-<p class="lead">Wewnętrzna aplikacja firmy GEARZ do obsługi naszego własnego konta sprzedawcy na Allegro przez REST API.</p>
+<div class="eyebrow">APLIKACJA ALLEGRO REST API</div>
+<h1>Obsługa ofert</h1>
+<p class="lead">Wewnętrzne narzędzie firmy GEARZ do obsługi naszego własnego konta sprzedawcy na Allegro przez REST API. W Allegro korzysta z aplikacji zarejestrowanej pod nazwą „SubBase”.</p>
 <ul>
-<li>Działa wyłącznie na naszym koncie sprzedawcy i nie jest udostępniana innym sprzedawcom ani użytkownikom.</li>
+<li>Działa wyłącznie na naszym koncie sprzedawcy i nie jest udostępniane innym sprzedawcom ani użytkownikom.</li>
 <li>Działa na komputerze firmy, bez publicznego interfejsu.</li>
-<li>Jest obsługiwana przez właściciela firmy: każdą zmianę w ofertach zatwierdza on przed wykonaniem.</li>
+<li>Jest obsługiwane przez właściciela firmy: każdą zmianę w ofertach zatwierdza on przed wykonaniem.</li>
 </ul>
-<p>Aplikacja jest osobna od SubBase, naszej integracji z systemem księgowym, która ma własny dostęp do API Allegro. Dzięki temu każda z nich ma tylko potrzebne uprawnienia, a cofnięcie dostępu jednej nie wpływa na drugą.</p>
+<p>To osobna rejestracja od aplikacji desktopowej SubBase, opisanej na <a style="color:var(--accent)" href="../">stronie głównej</a>, która ma własny dostęp do API Allegro. Dzięki temu każda z nich ma tylko potrzebne uprawnienia, a cofnięcie dostępu jednej nie wpływa na drugą.</p>
 </section>
 
 <section id="funkcje">
@@ -61,7 +62,7 @@
 <section id="oauth">
 <div class="eyebrow">02 / AUTORYZACJA</div>
 <h2>Autoryzacja OAuth 2.0</h2>
-<p>Aplikacja realizuje <strong>Authorization Code Flow z PKCE (S256)</strong>. Logowanie odbywa się w przeglądarce, na stronie Allegro, na komputerze firmy. Na czas logowania aplikacja generuje parametr <code>state</code> i parę <code>code_verifier</code> / <code>code_challenge</code>. Kod autoryzacyjny odbiera lokalny adres przekierowania (<code>localhost</code>), dostępny tylko na tym komputerze. Hasło do konta Allegro nie jest wprowadzane w aplikacji.</p>
+<p>Narzędzie realizuje <strong>Authorization Code Flow z PKCE (S256)</strong>. Logowanie odbywa się w przeglądarce, na stronie Allegro, na komputerze firmy. Na czas logowania generowany jest parametr <code>state</code> i para <code>code_verifier</code> / <code>code_challenge</code>. Kod autoryzacyjny odbiera lokalny adres przekierowania (<code>localhost</code>), dostępny tylko na tym komputerze. Hasło do konta Allegro nie jest wprowadzane w aplikacji.</p>
 <div class="scheme"><div>Właściciel<br><small>Przeglądarka, strona Allegro</small></div><span>→</span><div>OAuth + PKCE<br><small>Lokalny callback</small></div><span>→</span><div>Allegro REST API<br><small>Token Bearer</small></div></div>
 <p>Access token jest odświeżany automatycznie przed wygaśnięciem. Ponowne logowanie jest potrzebne dopiero po cofnięciu dostępu albo dłuższej przerwie w używaniu aplikacji.</p>
 </section>
@@ -69,7 +70,7 @@
 <section id="uprawnienia">
 <div class="eyebrow">03 / UPRAWNIENIA</div>
 <h2>Uprawnienia OAuth</h2>
-<p>Przy logowaniu aplikacja przekazuje parametr <code>scope</code> i prosi tylko o zakresy potrzebne aktualnie używanym funkcjom. Zakresy oznaczone jako planowane będą używane dopiero razem z odpowiednią funkcją.</p>
+<p>Przy logowaniu narzędzie przekazuje parametr <code>scope</code> i prosi tylko o zakresy potrzebne aktualnie używanym funkcjom. Zakresy oznaczone jako planowane będą używane dopiero razem z odpowiednią funkcją.</p>
 <div class="tablewrap"><table><thead><tr><th>Scope</th><th>Użycie</th></tr></thead><tbody>
 <tr><td><code>allegro:api:sale:offers:read</code></td><td>odczyt naszych ofert i produktów z Katalogu produktów</td></tr>
 <tr><td><code>allegro:api:sale:offers:write</code></td><td>edycja, tworzenie, łączenie z Katalogiem produktów i zamykanie naszych ofert</td></tr>
@@ -91,23 +92,24 @@
 <p>Komunikacja z Allegro odbywa się wyłącznie przez HTTPS. Client Secret jest przechowywany w Menedżerze poświadczeń Windows, a tokeny dostępu w pliku zaszyfrowanym Windows Data Protection API, dostępnym tylko dla konta systemowego firmy. Klucze i tokeny nie trafiają do kodu, logów ani do osób trzecich.</p>
 <p>Dostęp aplikacji do konta można w każdej chwili cofnąć w ustawieniach konta Allegro.</p>
 <p>Dane kupujących (planowane funkcje obsługi wiadomości i zamówień) są używane wyłącznie do obsługi tych kupujących i nie są udostępniane dalej.</p>
-<p>Aplikacja wykonuje niewielką liczbę operacji, respektuje limity API i nie służy do masowego pobierania danych z serwisu.</p>
+<p>Narzędzie wykonuje niewielką liczbę operacji, respektuje limity API i nie służy do masowego pobierania danych z serwisu.</p>
 </section>
 
 <section id="identyfikacja">
 <div class="eyebrow">05 / INFORMACJE</div>
 <h2>Identyfikacja aplikacji</h2>
-<p>Każde żądanie do Allegro REST API zawiera nagłówek <code>User-Agent</code> z nazwą i wersją aplikacji oraz adresem tej strony:</p>
-<p><code>GEARZ/&lt;wersja&gt; (+https://subbase.pl/gearz/)</code></p>
+<p>Każde żądanie do Allegro REST API zawiera nagłówek <code>User-Agent</code> z nazwą zarejestrowanej aplikacji, wersją narzędzia i adresem tej strony:</p>
+<p><code>SubBase/&lt;wersja&gt; (+https://subbase.pl/gearz/)</code></p>
+<p>Adres tej strony w nagłówku odróżnia żądania narzędzia do obsługi ofert od żądań aplikacji desktopowej SubBase.</p>
 </section>
 
 <section id="kontakt">
 <div class="eyebrow">06 / KONTAKT</div>
 <h2>Kontakt</h2>
-<p>W sprawach dotyczących aplikacji: dane kontaktowe na stronie <a class="toplink" href="../#kontakt">subbase.pl</a>.</p>
+<p>W sprawach dotyczących aplikacji: dane kontaktowe na <a style="color:var(--accent)" href="../#kontakt">stronie głównej SubBase</a>.</p>
 </section>
 
-<footer>GEARZ · Aplikacja do obsługi konta sprzedawcy Allegro przez REST API</footer>
+<footer>SubBase · Obsługa ofert GEARZ przez Allegro REST API</footer>
 </main>
 </div>
 </body>
